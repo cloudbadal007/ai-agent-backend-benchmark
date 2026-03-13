@@ -1,0 +1,15 @@
+@prefix loan: <http://fintech.ai/lending#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test instance for validation - APP-001 (Sarah Chen)
+# Clear approve: 35% DTI, 740 credit, employment verified
+
+loan:app-001 a loan:MortgageApplication ;
+    loan:hasApplicantId "APP-001" ;
+    loan:hasDTIRatio "35.0"^^xsd:decimal ;
+    loan:hasCreditScore 740 ;
+    loan:hasAnnualIncome "95000.0"^^xsd:decimal ;
+    loan:hasEmploymentVerified true ;
+    loan:hasEmploymentType "W2" ;
+    loan:hasApplicantState "CA" .

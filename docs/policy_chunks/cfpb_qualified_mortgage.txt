@@ -1,0 +1,30 @@
+CFPB Qualified Mortgage Rules — Regulatory Guidance
+
+Effective Date: January 1, 2026
+
+The Consumer Financial Protection Bureau (CFPB) Qualified Mortgage (QM) standards establish definitive eligibility thresholds for residential mortgage lending under Regulation Z. Lenders must comply with these requirements to maintain safe harbor protections.
+
+PRIMARY ELIGIBILITY REQUIREMENTS
+
+1. Debt-to-Income (DTI) Ratio
+The applicant's total monthly debt obligations, including the proposed mortgage payment, must not exceed 43% of gross monthly income. The DTI ratio must be at or below 43.0%. This is a hard threshold—applications at 43.1% or higher do not meet the Qualified Mortgage definition. The precise regulatory citation is 12 CFR §1026.43(e)(2)(vi).
+
+2. Credit Score Minimums
+For conventional qualified mortgages, the minimum acceptable FICO credit score is 620. Applications with scores below 620 require manual underwriting and do not qualify for QM safe harbor. FHA and VA loans maintain separate credit standards (FHA minimum 580 with 10% down, 500 with 10% down for manual underwriting).
+
+3. Employment Verification
+Employment and income must be verified through independent documentation. Acceptable verification includes: recent pay stubs (typically 30 days), W-2 forms for the most recent two years, and employer verification of employment (VOE). Self-employed applicants require two years of complete tax returns plus year-to-date profit and loss statements. Employment verification is mandatory—applications with unverified employment cannot be approved regardless of other financial metrics.
+
+4. Points and Fees Cap
+Total points and fees cannot exceed 3% of the loan amount for loans of $124,000 or more (adjusted annually).
+
+5. Loan term
+The loan term must not exceed 30 years. Balloon payments are prohibited.
+
+INTERPRETATION NOTES
+
+The 43% DTI threshold applies strictly. Lenders should use the precise calculation: (Total Monthly Debt / Gross Monthly Income) × 100. Rounding conventions vary by investor—conservative rounding to two decimal places is recommended. An applicant with exactly 43.00% DTI meets the threshold under sh:maxInclusive interpretation. Applications at 42.99% or 43.00% qualify; 43.01% does not.
+
+AMENDMENT HISTORY
+- Final rule published October 2025, effective January 2026
+- Replaces previous 2024 thresholds; do not apply outdated guidance to 2026 applications

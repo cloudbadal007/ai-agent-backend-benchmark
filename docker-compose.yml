@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lending_benchmark
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./setup/postgres_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./setup/seed_data.sql:/docker-entrypoint-initdb.d/02_seed.sql
+
+volumes:
+  pgdata:

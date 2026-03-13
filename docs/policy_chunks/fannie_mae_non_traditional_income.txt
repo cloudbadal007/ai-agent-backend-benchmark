@@ -1,0 +1,42 @@
+Fannie Mae Selling Guide — Non-Traditional Income Sources
+Section B3-3.1-09: Evaluating Self-Employed and Non-W-2 Income
+
+Effective: January 2026
+
+OVERVIEW
+
+Borrowers whose income derives from freelance work, 1099 contractor arrangements, gig economy platforms, or other non-traditional sources require additional scrutiny to establish income stability. Unlike W-2 employment with predictable payroll documentation, non-traditional income exhibits natural variability that must be evaluated under specific guidelines.
+
+24-MONTH INCOME HISTORY REQUIREMENT
+
+Lenders must obtain and review a minimum of 24 consecutive months of income documentation. This applies to all non-W-2 income sources. Acceptable documentation includes:
+- Two complete years of federal tax returns (personal and business if applicable)
+- 1099 forms from all income sources for the same period
+- Bank statements showing regular deposits (typically 12-24 months)
+- Signed profit and loss statements for self-employed borrowers
+
+INCOME VARIANCE THRESHOLDS
+
+Year-over-year income variance is a critical stability indicator. Acceptable variance depends on the income type:
+- Variance within 15% year-over-year: Generally considered stable. No additional documentation typically required beyond standard requirements.
+- Variance between 15% and 25%: Requires written explanation. Lenders may use the lower of the two years or a 24-month average. Compensating factors (e.g., industry growth, contract renewals) may support stability.
+- Variance exceeding 25%: Income may not qualify as stable without significant compensating factors. Manual underwriting required. Consider alternative income sources or delay until stability is demonstrated.
+
+FREELANCE AND 1099 INCOME — SPECIAL CONSIDERATIONS
+
+Applicants with income from multiple 1099 sources (e.g., freelance photographer with four distinct clients) present a nuanced evaluation. Key questions:
+- Is the income diversified across clients or concentrated? Diversification supports stability.
+- What is the year-over-year trend? Declining income raises concerns; flat or increasing supports stability.
+- Are contracts renewable? Recurring engagements strengthen the case.
+- Can the applicant document 24 months without gaps? Gaps require explanation.
+
+The term "stable" for mortgage underwriting purposes means the lender can reasonably project the income to continue. It is a judgment call—no single formula applies. Two applicants with identical 1099 income totals may receive different determinations based on variance patterns, client concentration, and industry factors.
+
+DOCUMENTATION BEST PRACTICES
+
+- Request signed letters from each 1099 payer confirming engagement history and current status
+- Obtain bank statements showing income deposits aligned to 1099 amounts
+- For freelancers with multiple sources, create a consolidated income worksheet
+- Document the underwriting rationale in the file for audit purposes
+
+This section does not establish bright-line rules for "stable" determination. Underwriters must apply professional judgment consistent with investor requirements.

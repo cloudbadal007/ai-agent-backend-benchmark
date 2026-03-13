@@ -1,0 +1,10 @@
+openai>=1.12.0
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.25
+chromadb>=0.4.22
+rdflib>=7.0.0
+pyshacl>=0.25.0
+python-dotenv>=1.0.0
+tabulate>=0.9.0
+pytest>=8.0.0
+rich>=13.7.0

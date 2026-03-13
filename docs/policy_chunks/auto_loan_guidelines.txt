@@ -1,0 +1,39 @@
+Auto Loan Underwriting Guidelines — 2026
+
+IMPORTANT: Auto loan eligibility rules differ significantly from mortgage rules. Do not apply mortgage DTI thresholds or credit requirements to auto loan applications.
+
+DEBT-TO-INCOME (DTI) REQUIREMENTS
+
+Auto loans permit higher DTI ratios than mortgage products. The maximum DTI for standard auto loan approval is 50%. This is notably higher than the 43% ceiling for qualified mortgages. An applicant who does not qualify for a conventional mortgage due to DTI may still qualify for an auto loan if DTI is at or below 50%.
+
+Rationale: Auto loans are secured by the vehicle and typically have shorter terms (36-72 months). The risk profile differs from 30-year mortgages, justifying more flexible DTI limits.
+
+CREDIT SCORE MINIMUMS
+
+- Standard tier: 600 minimum FICO
+- Preferred tier: 680+ for best rates
+- Subprime programs: 500-599 with higher rates and possible down payment requirements
+
+Again, these differ from mortgage minimums (620 for conventional, 580 for FHA). An applicant with 610 credit may qualify for an auto loan but not a mortgage.
+
+LOAN-TO-VALUE (LTV)
+
+- New vehicles: Up to 125% LTV (includes negative equity rollover in some programs)
+- Used vehicles: Typically 100-110% of NADA/KBB value
+- Higher LTV may require gap insurance
+
+EMPLOYMENT VERIFICATION
+
+Employment must be verified for auto loan approval. Acceptable documentation includes pay stubs, employment letter, or bank statements showing regular deposits. Verification requirements are generally less extensive than mortgage requirements but are still mandatory.
+
+COMBINED EXPOSURE
+
+Lenders may consider total monthly obligations including existing auto loans, mortgages, and the proposed payment. The 50% DTI cap applies to the total debt picture.
+
+PRODUCT DIFFERENTIATION
+
+When an applicant inquires about multiple products (e.g., "Do I qualify for both a mortgage and an auto loan?"), apply the product-specific rules:
+- Mortgage: 43% DTI, 620 credit, employment verified
+- Auto loan: 50% DTI, 600 credit, employment verified
+
+The same applicant may qualify for one product and not the other. Always reference the correct product guidelines.

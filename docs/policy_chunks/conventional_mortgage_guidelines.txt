@@ -1,0 +1,42 @@
+Conventional Mortgage Underwriting Guidelines — 2026
+
+GENERAL STANDARDS
+
+Conventional mortgages conforming to Fannie Mae and Freddie Mac requirements follow standardized eligibility criteria. These guidelines apply to primary residence purchases and qualified refinances.
+
+DEBT-TO-INCOME (DTI) LIMITS
+
+- Front-end ratio (housing expense only): Maximum 28% of gross monthly income
+- Back-end ratio (total debt): Maximum 36% for preferred pricing; up to 43% for qualified mortgage compliance
+- The 43% back-end DTI is the regulatory ceiling under CFPB QM rules. Lenders may apply stricter internal limits (e.g., 36% or 41%) for risk-based pricing.
+
+CREDIT SCORE TIERS
+
+- Minimum: 620 for conventional eligibility
+- Preferred: 680+ for best pricing and reduced documentation
+- Premium: 740+ for optimal rates and expanded product access
+- Credit scores below 620 require manual underwriting or alternative products (FHA, etc.)
+
+LOAN-TO-VALUE (LTV) REQUIREMENTS
+
+- Purchase: Up to 97% LTV with mortgage insurance for qualified first-time buyers
+- Refinance: Up to 95% LTV for rate-and-term refinances
+- Cash-out refinance: Typically limited to 80% LTV with stricter credit requirements
+
+EMPLOYMENT AND INCOME DOCUMENTATION
+
+Employment must be verified through:
+- 30 days of pay stubs
+- W-2 forms for the most recent two years
+- Employer verification of employment (VOE) or acceptable alternative
+- For variable income: 24-month history required
+- Gaps in employment exceeding six months require written explanation
+
+Self-employed and non-traditional income: See Fannie Mae B3-3.1-09 for detailed requirements. Employment verification is mandatory—conditional approvals cannot convert to clear-to-close without verified employment.
+
+RESERVE REQUIREMENTS
+
+- 2-4 months of PITI in reserves for primary residence
+- Higher reserves required for investment properties and second homes
+
+These guidelines are effective for applications received on or after January 1, 2026. Prior year guidance may differ and should not be applied to current applications.

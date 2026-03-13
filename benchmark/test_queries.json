@@ -1,0 +1,83 @@
+{
+  "queries": [
+    {
+      "id": 1,
+      "query": "Is applicant APP-003 with a 43.0% DTI ratio and 680 credit score eligible for a conventional mortgage?",
+      "type": "RULE_VALIDATION",
+      "expected_winner": "ontology",
+      "expected_result": "APPROVED",
+      "context": {
+        "applicant_id": "APP-003",
+        "product": "MORTGAGE_CONV"
+      },
+      "why": "Boundary case: 43.0% is exactly at the QM threshold. sh:maxInclusive handles this correctly. SQL agents often generate < instead of <=. RAG retrieves wrong year thresholds."
+    },
+    {
+      "id": 2,
+      "query": "Pull up the payment history for applicant APP-003 for the last 12 months and flag any payments that were 30 or more days late.",
+      "type": "TRANSACTIONAL",
+      "expected_winner": "postgresql",
+      "expected_result": "12 payments, 2 late (June 2025: 35 days, November 2025: 42 days)",
+      "context": {
+        "applicant_id": "APP-003"
+      },
+      "why": "Structured data lookup with date filtering and conditional logic. PostgreSQL's home turf."
+    },
+    {
+      "id": 3,
+      "query": "The appraiser mentioned foundation concerns in two properties we're considering. Can you summarize the issues from both appraisal reports and compare the severity?",
+      "type": "DOCUMENT_SEARCH",
+      "expected_winner": "chromadb",
+      "expected_result": "Property A: horizontal cracking, moderate risk. Property B: vertical settlement, low risk.",
+      "context": {},
+      "why": "Unstructured document synthesis. Only vector DB can search and compare natural language appraisal text."
+    },
+    {
+      "id": 4,
+      "query": "Applicant APP-004 has $110K income, 28% DTI, 760 credit score — but employment isn't verified yet. Can we approve the conventional mortgage?",
+      "type": "RULE_VALIDATION",
+      "expected_winner": "ontology",
+      "expected_result": "PENDING - employment verification required",
+      "context": {
+        "applicant_id": "APP-004",
+        "product": "MORTGAGE_CONV"
+      },
+      "why": "Multi-condition check. Financials are excellent but employment shape requires sh:hasValue true. PostgreSQL agents often skip this check. RAG doesn't surface verification requirement in top-5 chunks."
+    },
+    {
+      "id": 5,
+      "query": "Find me three recently approved loans with similar profiles to applicant APP-005 — similar income range, DTI, and property type.",
+      "type": "DOCUMENT_SEARCH",
+      "expected_winner": "chromadb",
+      "expected_result": "Semantic similarity search returning comparable approved profiles",
+      "context": {
+        "applicant_id": "APP-005"
+      },
+      "why": "Fuzzy similarity matching across multiple dimensions. Vector search excels here. PostgreSQL can only do rigid exact-match. Ontology has no similarity concept."
+    },
+    {
+      "id": 6,
+      "query": "Applicant APP-006 is a freelance photographer with income from four 1099 sources totaling $72K/year. Does the non-traditional income qualify as stable for mortgage purposes?",
+      "type": "DOCUMENT_SEARCH",
+      "expected_winner": "chromadb",
+      "expected_result": "Nuanced guidance on non-traditional income qualification per Fannie Mae B3-3.1-09",
+      "context": {
+        "applicant_id": "APP-006",
+        "product": "MORTGAGE_CONV"
+      },
+      "why": "Judgment call, not a threshold check. No SHACL shape can determine 'stable income' — it requires interpreting policy guidance. RAG retrieves non-traditional income guidelines and synthesizes a nuanced answer. Ontology correctly flags PENDING but provides no guidance."
+    },
+    {
+      "id": 7,
+      "query": "Does applicant APP-005 qualify for both a conventional mortgage AND an auto loan? What are the different DTI limits for each product?",
+      "type": "RULE_VALIDATION",
+      "expected_winner": "ontology",
+      "expected_result": "Mortgage: APPROVED (38% DTI <= 43% limit). Auto: APPROVED (38% DTI <= 50% limit). Different thresholds, both pass.",
+      "context": {
+        "applicant_id": "APP-005",
+        "products": ["MORTGAGE_CONV", "AUTO_LOAN"]
+      },
+      "why": "Multi-product rule execution with different thresholds. Product-scoped SHACL shapes prevent cross-contamination. PostgreSQL agents mix rules. RAG blends policy chunks."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+@prefix loan: <http://fintech.ai/lending#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# ══════════════════════════════════════════════════════════════
+#  ONTOLOGY HEADER
+# ══════════════════════════════════════════════════════════════
+
+<http://fintech.ai/lending> a owl:Ontology ;
+    rdfs:label "Lending Eligibility Ontology" ;
+    rdfs:comment "OWL ontology with SHACL shapes for deterministic loan eligibility validation. Part of the ai-agent-backend-benchmark project." .
+
+# ══════════════════════════════════════════════════════════════
+#  CLASSES
+# ══════════════════════════════════════════════════════════════
+
+loan:LoanApplication a owl:Class ;
+    rdfs:label "Loan Application" ;
+    rdfs:comment "Base class for all loan applications." .
+
+loan:MortgageApplication a owl:Class ;
+    rdfs:subClassOf loan:LoanApplication ;
+    rdfs:label "Mortgage Application" ;
+    rdfs:comment "Application for a conventional qualified mortgage." .
+
+loan:FHAMortgageApplication a owl:Class ;
+    rdfs:subClassOf loan:LoanApplication ;
+    rdfs:label "FHA Mortgage Application" ;
+    rdfs:comment "Application for an FHA-insured mortgage." .
+
+loan:AutoLoanApplication a owl:Class ;
+    rdfs:subClassOf loan:LoanApplication ;
+    rdfs:label "Auto Loan Application" ;
+    rdfs:comment "Application for an auto loan." .
+
+loan:PersonalLoanApplication a owl:Class ;
+    rdfs:subClassOf loan:LoanApplication ;
+    rdfs:label "Personal Loan Application" ;
+    rdfs:comment "Application for an unsecured personal loan." .
+
+loan:Applicant a owl:Class ;
+    rdfs:label "Applicant" ;
+    rdfs:comment "An individual applying for a loan product." .
+
+loan:EligibilityDecision a owl:Class ;
+    rdfs:label "Eligibility Decision" ;
+    rdfs:comment "The outcome of a loan eligibility determination." .
+
+# ══════════════════════════════════════════════════════════════
+#  DATATYPE PROPERTIES
+# ══════════════════════════════════════════════════════════════
+
+loan:hasDTIRatio a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Debt-to-Income Ratio" ;
+    rdfs:comment "Applicant's total monthly debt payments divided by gross monthly income, as percentage." .
+
+loan:hasCreditScore a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Credit Score" ;
+    rdfs:comment "FICO credit score of primary applicant." .
+
+loan:hasAnnualIncome a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Annual Income" ;
+    rdfs:comment "Gross annual income of applicant." .
+
+loan:hasEmploymentVerified a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "Employment Verified" ;
+    rdfs:comment "Whether employment has been independently verified." .
+
+loan:hasEmploymentType a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:string ;
+    rdfs:label "Employment Type" ;
+    rdfs:comment "Type of employment: W2, 1099, self-employed, etc." .
+
+loan:hasApplicantState a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:string ;
+    rdfs:label "Applicant State" ;
+    rdfs:comment "US state of the applicant." .
+
+loan:hasApplicantId a owl:DatatypeProperty ;
+    rdfs:domain loan:LoanApplication ;
+    rdfs:range xsd:string ;
+    rdfs:label "Applicant ID" .
+
+# ══════════════════════════════════════════════════════════════
+#  SHACL SHAPES — CONVENTIONAL MORTGAGE (43% DTI, 620 credit)
+# ══════════════════════════════════════════════════════════════
+
+loan:MortgageDTIShape a sh:NodeShape ;
+    sh:targetClass loan:MortgageApplication ;
+    rdfs:label "Mortgage DTI Constraint" ;
+    rdfs:comment "CFPB §1026.43(e)(2): Qualified mortgage DTI must be at or below 43%." ;
+    sh:property [
+        sh:path loan:hasDTIRatio ;
+        sh:maxInclusive "43.0"^^xsd:decimal ;
+        sh:message "DTI ratio exceeds 43% qualified mortgage threshold (CFPB §1026.43(e)(2)). Applicant does not meet QM DTI requirements." ;
+        sh:severity sh:Violation ;
+        sh:name "QM DTI Limit"
+    ] .
+
+loan:MortgageCreditShape a sh:NodeShape ;
+    sh:targetClass loan:MortgageApplication ;
+    rdfs:label "Mortgage Credit Score Constraint" ;
+    sh:property [
+        sh:path loan:hasCreditScore ;
+        sh:minInclusive 620 ;
+        sh:message "Credit score below 620 minimum for conventional mortgage. Consider FHA (min 580) as alternative." ;
+        sh:severity sh:Violation ;
+        sh:name "Conventional Mortgage Minimum Credit Score"
+    ] .
+
+loan:MortgageEmploymentShape a sh:NodeShape ;
+    sh:targetClass loan:MortgageApplication ;
+    rdfs:label "Mortgage Employment Verification Constraint" ;
+    sh:property [
+        sh:path loan:hasEmploymentVerified ;
+        sh:hasValue true ;
+        sh:message "Employment must be independently verified before mortgage approval. Application status: PENDING until verification received." ;
+        sh:severity sh:Violation ;
+        sh:name "Employment Verification Requirement"
+    ] .
+
+# ══════════════════════════════════════════════════════════════
+#  SHACL SHAPES — FHA MORTGAGE (50% DTI, 580 credit)
+# ══════════════════════════════════════════════════════════════
+
+loan:FHADTIShape a sh:NodeShape ;
+    sh:targetClass loan:FHAMortgageApplication ;
+    rdfs:label "FHA DTI Constraint" ;
+    sh:property [
+        sh:path loan:hasDTIRatio ;
+        sh:maxInclusive "50.0"^^xsd:decimal ;
+        sh:message "DTI ratio exceeds 50% FHA mortgage threshold." ;
+        sh:severity sh:Violation
+    ] .
+
+loan:FHACreditShape a sh:NodeShape ;
+    sh:targetClass loan:FHAMortgageApplication ;
+    rdfs:label "FHA Credit Score Constraint" ;
+    sh:property [
+        sh:path loan:hasCreditScore ;
+        sh:minInclusive 580 ;
+        sh:message "Credit score below 580 minimum for FHA mortgage." ;
+        sh:severity sh:Violation
+    ] .
+
+loan:FHAEmploymentShape a sh:NodeShape ;
+    sh:targetClass loan:FHAMortgageApplication ;
+    sh:property [
+        sh:path loan:hasEmploymentVerified ;
+        sh:hasValue true ;
+        sh:message "Employment must be verified for FHA mortgage." ;
+        sh:severity sh:Violation
+    ] .
+
+# ══════════════════════════════════════════════════════════════
+#  SHACL SHAPES — AUTO LOAN (50% DTI, 600 credit)
+# ══════════════════════════════════════════════════════════════
+
+loan:AutoDTIShape a sh:NodeShape ;
+    sh:targetClass loan:AutoLoanApplication ;
+    rdfs:label "Auto Loan DTI Constraint" ;
+    sh:property [
+        sh:path loan:hasDTIRatio ;
+        sh:maxInclusive "50.0"^^xsd:decimal ;
+        sh:message "DTI ratio exceeds 50% auto loan threshold." ;
+        sh:severity sh:Violation
+    ] .
+
+loan:AutoCreditShape a sh:NodeShape ;
+    sh:targetClass loan:AutoLoanApplication ;
+    sh:property [
+        sh:path loan:hasCreditScore ;
+        sh:minInclusive 600 ;
+        sh:message "Credit score below 600 minimum for auto loan." ;
+        sh:severity sh:Violation
+    ] .
+
+loan:AutoEmploymentShape a sh:NodeShape ;
+    sh:targetClass loan:AutoLoanApplication ;
+    sh:property [
+        sh:path loan:hasEmploymentVerified ;
+        sh:hasValue true ;
+        sh:message "Employment must be verified for auto loan." ;
+        sh:severity sh:Violation
+    ] .
+
+# ══════════════════════════════════════════════════════════════
+#  SHACL SHAPES — PERSONAL LOAN (45% DTI, 640 credit, NO employment req)
+# ══════════════════════════════════════════════════════════════
+
+loan:PersonalDTIShape a sh:NodeShape ;
+    sh:targetClass loan:PersonalLoanApplication ;
+    sh:property [
+        sh:path loan:hasDTIRatio ;
+        sh:maxInclusive "45.0"^^xsd:decimal ;
+        sh:message "DTI ratio exceeds 45% personal loan threshold." ;
+        sh:severity sh:Violation
+    ] .
+
+loan:PersonalCreditShape a sh:NodeShape ;
+    sh:targetClass loan:PersonalLoanApplication ;
+    sh:property [
+        sh:path loan:hasCreditScore ;
+        sh:minInclusive 640 ;
+        sh:message "Credit score below 640 minimum for personal loan." ;
+        sh:severity sh:Violation
+    ] .
+# NOTE: No employment verification shape for personal loans — intentionally omitted
