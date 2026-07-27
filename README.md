@@ -129,7 +129,7 @@ The reason most AI agents give inconsistent answers isn't the LLM — it's that 
 [PostgreSQL vs Pinecone vs OWL Ontology: I Tested All Three as AI Agent Backends. None of Them Won.](MEDIUM_ARTICLE_LINK)
 
 ## Author
-**Pankaj Kumar** — Enterprise AI Architect, 19 years in government and enterprise systems.
+**Pankaj Kumar** — Enterprise AI Architect | Ontology & AI Agent Governance.
 [LinkedIn](https://linkedin.com/in/YOUR_LINKEDIN) · [Medium](https://medium.com/@cloudpankaj) · [GitHub](https://github.com/cloudbadal007) · [X](https://twitter.com/CloudyPankaj)
 
 ## License
